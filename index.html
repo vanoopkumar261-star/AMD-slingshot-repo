@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Syncademic — Your Calm Study Companion</title>
+    <meta name="description"
+        content="Syncademic understands that behind every JEE aspirant is a person — not just a rank. Study with clarity, not chaos." />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+    <!-- ============================================================
+     PANIC BUTTON (accessible from app screens)
+     ============================================================ -->
+    <button class="panic-btn" id="panic-btn" title="Recovery mode" style="display:none">🫁</button>
+
+    <!-- ============================================================
+     BADGE UNLOCK OVERLAY
+     ============================================================ -->
+    <div class="badge-unlock-overlay" id="badge-unlock-overlay" style="position:relative;overflow:hidden">
+        <div class="unlock-icon" id="unlock-icon">✨</div>
+        <div class="unlock-title" id="unlock-title">Badge Unlocked!</div>
+        <div class="unlock-msg" id="unlock-msg">You showed up again. That matters. 🌿</div>
+        <button class="btn btn-soft btn-sm"
+            onclick="document.getElementById('badge-unlock-overlay').classList.remove('show')">Keep going →</button>
+    </div>
+
+    <!-- ============================================================
+     RECOVERY OVERLAY (Screen 11)
+     ============================================================ -->
+    <div class="recovery-overlay" id="recovery-overlay">
+        <div class="breathing-ring">
+            <div class="breathing-inner">🫁</div>
+        </div>
+        <div class="breathe-text" id="breathe-label">Breathe in...</div>
+        <div style="height:32px"></div>
+        <div class="recovery-t1">Breathe with this. 🫁</div>
+        <div class="recovery-win" id="recovery-win-text">
+            You completed Thermodynamics last week. That was you. 🌱
+        </div>
+        <div class="recovery-action">💡 Just open your notes. Nothing more.</div>
+        <button class="btn btn-soft" onclick="closeRecovery()">I'm okay now →</button>
+    </div>
+
+    <!-- ============================================================
+     CONFETTI / COMPLETION SCREEN
+     ============================================================ -->
+    <div class="confetti-screen" id="confetti-screen">
+        <div style="font-size:3rem;margin-bottom:16px">🌸</div>
+        <h1>Your calm study space is ready, <span id="confetti-name">friend</span>. 🌿</h1>
+        <p style="margin-top:12px;margin-bottom:32px">No pressure. Just progress.</p>
+        <button class="btn btn-primary btn-lg" onclick="goToApp()">Begin your journey →</button>
+    </div>
+
+    <!-- ============================================================
+     SCREEN 1 — LANDING PAGE
+     ============================================================ -->
+    <div id="screen-landing" class="screen active">
+        <nav class="landing-nav">
+            <div class="logo">Sync<span>academic</span></div>
+            <div style="display:flex;gap:12px;align-items:center">
+                <button class="btn btn-ghost btn-sm" onclick="showScreen('screen-onboarding')">Sign In</button>
+                <button class="btn btn-primary btn-sm" onclick="showScreen('screen-onboarding')">Get Started</button>
+            </div>
+        </nav>
+
+        <section class="landing-hero hero-cinematic" id="hero-cinematic">
+            <!-- Lamp -->
+            <div class="lamp-assembly" id="lamp-assembly">
+                <div class="lamp-cable"></div>
+                <div class="lamp-head" id="lamp-head"></div>
+            </div>
+            <!-- Warm spotlight -->
+            <div class="hero-spotlight" id="hero-spotlight"></div>
+            <!-- Hero content -->
+            <div class="hero-eyebrow" id="hero-eyebrow">🌱 For JEE Aspirants Who Feel The Pressure</div>
+            <h1 class="hero-headline" id="hero-headline">Your Exam. Your Pace. Your Way.</h1>
+            <p class="hero-subtext" id="hero-subtext">Syncademic understands that behind every JEE aspirant is a person
+                — not just a rank. Study with clarity, not chaos.</p>
+            <div class="hero-cta" id="hero-cta">
+                <button class="btn btn-primary btn-lg" onclick="showScreen('screen-onboarding')">
+                    Begin Your Journey →
+                </button>
+            </div>
+        </section>
+
+        <section class="pillar-section">
+            <div style="text-align:center">
+                <div class="section-label">What We Offer</div>
+                <h2 class="section-title">Built Around You, Not Just Your Score</h2>
+            </div>
+            <div class="pillar-grid">
+                <div class="pillar-card">
+                    <span class="pillar-icon">🧘</span>
+                    <h3>Emotional Check-In</h3>
+                    <p>Start every session knowing you're understood. We ask how you feel before what you studied.</p>
+                </div>
+                <div class="pillar-card">
+                    <span class="pillar-icon">🗓️</span>
+                    <h3>Adaptive Study Planner</h3>
+                    <p>Your plan changes with how you feel. Low energy day? We lighten the load, not the expectation.
+                    </p>
+                </div>
+                <div class="pillar-card">
+                    <span class="pillar-icon">🌱</span>
+                    <h3>Consistency Growth</h3>
+                    <p>Small steps. Steady progress. Real results. We track momentum, not perfection.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-section">
+            <div style="text-align:center">
+                <div class="section-label">How It Works</div>
+                <h2 class="section-title">Simple. Calm. Consistent.</h2>
+            </div>
+            <div class="how-steps">
+                <div class="how-step">
+                    <div class="step-num">1</div>
+                    <h4>Check In Emotionally</h4>
+                    <p>Every session starts with how you feel — not what you have to cover</p>
+                </div>
+                <div class="how-step">
+                    <div class="step-num">2</div>
+                    <h4>Get Your Adapted Plan</h4>
+                    <p>Your daily study plan is built around your current energy and mood</p>
+                </div>
+                <div class="how-step">
+                    <div class="step-num">3</div>
+                    <h4>Study & Reflect</h4>
+                    <p>Mark topics complete, dump your thoughts, build your private journey</p>
+                </div>
+                <div class="how-step">
+                    <div class="step-num">4</div>
+                    <h4>Watch Yourself Grow</h4>
+                    <p>Consistency badges, streaks, and a timeline of your full JEE journey</p>
+                </div>
+            </div>
+            <div style="text-align:center;margin-top:56px">
+                <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:20px;font-style:italic">"The first app
+                    that asks how I'm feeling before telling me what to study." — 17-year-old JEE aspirant</p>
+                <button class="btn btn-primary btn-lg" onclick="showScreen('screen-onboarding')">Begin Your Journey
+                    →</button>
+            </div>
+        </section>
+
+        <footer
+            style="text-align:center;padding:40px 24px;border-top:1px solid var(--border-soft);color:var(--text-muted);font-size:0.82rem">
+            <div class="logo" style="font-size:1.1rem;margin-bottom:8px">Sync<span
+                    style="color:var(--teal)">academic</span></div>
+            <p>Made with 💙 for every JEE aspirant who needed someone to understand.</p>
+            <p style="margin-top:6px;opacity:0.6">© 2026 Syncademic</p>
+        </footer>
+    </div>
+
+    <!-- ============================================================
+     SCREEN 2 — ONBOARDING
+     ============================================================ -->
+    <div id="screen-onboarding" class="screen">
+        <div style="padding:32px 24px;background:linear-gradient(160deg,var(--pa-bg) 0%,#e8d6ce 100%);min-height:100vh">
+            <div class="onboarding-wrap">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:32px">
+                    <div class="logo">Sync<span style="color:var(--teal)">academic</span></div>
+                    <button class="btn btn-ghost btn-sm" onclick="showScreen('screen-landing')">← Back</button>
+                </div>
+
+                <!-- Progress Dots -->
+                <div class="ob-progress">
+                    <div class="ob-dot active" id="ob-dot-1"></div>
+                    <div class="ob-dot" id="ob-dot-2"></div>
+                    <div class="ob-dot" id="ob-dot-3"></div>
+                </div>
+
+                <!-- STEP 1 — Who Are You -->
+                <div class="ob-step active" id="ob-step-1">
+                    <div class="onboarding-header">
+                        <h1>👋 Let's start with you</h1>
+                        <p>This is your space. No judgment here.</p>
+                    </div>
+
+                    <div class="card card-pa" style="margin-bottom:16px">
+                        <!-- Photo Upload -->
+                        <label class="label">Profile Photo</label>
+                        <div class="photo-upload-area" onclick="document.getElementById('photo-input').click()">
+                            <img class="photo-preview" id="photo-preview" alt="Profile photo" />
+                            <div class="photo-placeholder" id="photo-placeholder">📷</div>
+                            <p style="font-size:0.85rem;color:var(--text-muted);text-align:center">Click to add a
+                                photo<br><span style="opacity:0.6;font-size:0.75rem">Optional but personal 🌿</span></p>
+                        </div>
+                        <input type="file" id="photo-input" accept="image/*" style="display:none"
+                            onchange="handlePhoto(this)" />
+                    </div>
+
+                    <div class="card card-pa" style="margin-bottom:16px">
+                        <div class="form-grid">
+                            <div>
+                                <label class="label">Full Name</label>
+                                <input type="text" class="input-field" id="ob-name" placeholder="Your name…" />
+                            </div>
+                            <div>
+                                <label class="label">Date of Birth</label>
+                                <input type="date" class="input-field" id="ob-dob" />
+                            </div>
+                            <div>
+                                <label class="label">Phone Number <span
+                                        style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+                                <input type="tel" class="input-field" id="ob-phone" placeholder="+91 …" />
+                            </div>
+                            <div>
+                                <label class="label">Currently Preparing For</label>
+                                <select class="select-field" id="ob-prep">
+                                    <option value="">Choose…</option>
+                                    <option value="mains">JEE Mains only</option>
+                                    <option value="both">JEE Mains + Advanced</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="label">Dropper Year?</label>
+                                <select class="select-field" id="ob-dropper">
+                                    <option value="no">No</option>
+                                    <option value="yes">Yes — fighting back 💪</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="label">Target IIT <span
+                                        style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+                                <input type="text" class="input-field" id="ob-iit" placeholder="e.g. IIT Bombay…"
+                                    list="iit-list" />
+                                <datalist id="iit-list">
+                                    <option value="IIT Bombay" />
+                                    <option value="IIT Delhi" />
+                                    <option value="IIT Madras" />
+                                    <option value="IIT Kanpur" />
+                                    <option value="IIT Kharagpur" />
+                                    <option value="IIT Roorkee" />
+                                    <option value="IIT Guwahati" />
+                                    <option value="IIT Hyderabad" />
+                                    <option value="IIT BHU" />
+                                </datalist>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary w-full" style="justify-content:center" onclick="goStep(2)">Continue
+                        →</button>
+                </div>
+
+                <!-- STEP 2 — Your Day -->
+                <div class="ob-step" id="ob-step-2">
+                    <div class="onboarding-header">
+                        <h1>🕐 Tell us about your day</h1>
+                        <p>Honest input helps us build a realistic plan for you.</p>
+                    </div>
+
+                    <div class="card card-pa mb-md">
+                        <label class="label">Study hours per day</label>
+                        <input type="range" class="w-full" id="sl-study" min="0" max="16" value="6"
+                            oninput="updateSlider(this,'sl-study-val');updatePie()" />
+                        <div class="flex-between mt-sm">
+                            <span class="slider-value" id="sl-study-val">6 hrs</span>
+                        </div>
+                    </div>
+
+                    <div class="card card-pa mb-md">
+                        <label class="label">School or coaching hours</label>
+                        <input type="range" class="w-full" id="sl-school" min="0" max="12" value="6"
+                            oninput="updateSlider(this,'sl-school-val');updatePie()" />
+                        <div class="flex-between mt-sm">
+                            <span class="slider-value" id="sl-school-val">6 hrs</span>
+                        </div>
+                    </div>
+
+                    <div class="card card-pa mb-md">
+                        <label class="label">Sleep hours</label>
+                        <input type="range" class="w-full" id="sl-sleep" min="0" max="12" value="7"
+                            oninput="updateSlider(this,'sl-sleep-val');updatePie()" />
+                        <div class="flex-between mt-sm">
+                            <span class="slider-value" id="sl-sleep-val">7 hrs</span>
+                        </div>
+                        <div class="warn-box" id="sleep-warn">😴 You might need more rest. Sleep is where memory
+                            consolidates.</div>
+                    </div>
+
+                    <!-- Activities -->
+                    <div class="card card-pa mb-md">
+                        <label class="label">Other Activities</label>
+                        <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:12px">Add things you do weekly
+                            — hobbies, sports, social media</p>
+                        <div style="display:flex;gap:8px;margin-bottom:10px">
+                            <input type="text" class="input-field" id="act-name" placeholder="🎸 Guitar, 🏏 Cricket…"
+                                style="flex:1" />
+                            <input type="number" class="input-field" id="act-hours" placeholder="hrs/wk"
+                                style="width:90px" min="0" max="40" />
+                            <button class="btn btn-soft btn-sm" onclick="addActivity()"
+                                style="white-space:nowrap">Add</button>
+                        </div>
+                        <div class="activity-list" id="activity-list"></div>
+                    </div>
+
+                    <!-- Pie chart -->
+                    <div class="pie-section">
+                        <p
+                            style="font-size:0.8rem;font-weight:700;color:var(--text-secondary);letter-spacing:0.04em;margin-bottom:12px">
+                            YOUR 24 HOURS RIGHT NOW</p>
+                        <canvas id="pie-canvas" width="180" height="180"></canvas>
+                        <div class="pie-legend" id="pie-legend"></div>
+                        <div class="warn-box" id="total-warn" style="margin-top:12px">🤔 Looks like something overlaps —
+                            let's adjust together.</div>
+                    </div>
+
+                    <div style="display:flex;gap:12px;margin-top:20px">
+                        <button class="btn btn-soft" style="flex:1;justify-content:center" onclick="goStep(1)">←
+                            Back</button>
+                        <button class="btn btn-primary" style="flex:2;justify-content:center"
+                            onclick="goStep(3)">Continue →</button>
+                    </div>
+                </div>
+
+                <!-- STEP 3 — JEE Profile -->
+                <div class="ob-step" id="ob-step-3">
+                    <div class="onboarding-header">
+                        <h1>🎯 Your JEE Profile</h1>
+                        <p>No judgment — just context to support you better.</p>
+                    </div>
+
+                    <div class="card card-pa mb-md">
+                        <div class="form-grid">
+                            <div>
+                                <label class="label">JEE Mains Target Date</label>
+                                <input type="date" class="input-field" id="ob-mains-date" value="2026-04-02" />
+                            </div>
+                            <div>
+                                <label class="label">JEE Advanced Target Date</label>
+                                <input type="date" class="input-field" id="ob-adv-date" value="2026-05-25" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card card-pa mb-md">
+                        <label class="label">Current Mock Score Range <span
+                                style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+                        <input type="range" class="w-full" id="sl-mock" min="0" max="300" value="120"
+                            oninput="updateSlider(this,'sl-mock-val')" />
+                        <span class="slider-value" id="sl-mock-val">120 / 300</span>
+                    </div>
+
+                    <div class="card card-pa mb-md">
+                        <label class="label mb-sm" style="display:block">Weak Subjects</label>
+                        <div style="display:flex;flex-wrap:wrap;gap:8px" id="weak-chips">
+                            <div class="chip" data-subject="physics" onclick="toggleSubject(this,'weak')">⚡ Physics
+                            </div>
+                            <div class="chip" data-subject="chemistry" onclick="toggleSubject(this,'weak')">🧪 Chemistry
+                            </div>
+                            <div class="chip" data-subject="maths" onclick="toggleSubject(this,'weak')">📐 Maths</div>
+                        </div>
+                    </div>
+
+                    <div class="card card-pa mb-md">
+                        <label class="label mb-sm" style="display:block">Strong Subjects</label>
+                        <div style="display:flex;flex-wrap:wrap;gap:8px" id="strong-chips">
+                            <div class="chip" data-subject="physics" onclick="toggleSubject(this,'strong')">⚡ Physics
+                            </div>
+                            <div class="chip" data-subject="chemistry" onclick="toggleSubject(this,'strong')">🧪
+                                Chemistry</div>
+                            <div class="chip" data-subject="maths" onclick="toggleSubject(this,'strong')">📐 Maths</div>
+                        </div>
+                    </div>
+
+                    <div class="card card-pa mb-md">
+                        <label class="label mb-sm" style="display:block">One word for your JEE journey right now</label>
+                        <div style="display:flex;flex-wrap:wrap;gap:8px" id="journey-chips">
+                            <div class="chip" onclick="selectJourney(this)">😤 Struggling</div>
+                            <div class="chip" onclick="selectJourney(this)">😐 Managing</div>
+                            <div class="chip" onclick="selectJourney(this)">💪 Building</div>
+                            <div class="chip" onclick="selectJourney(this)">🔥 Locked In</div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;gap:12px">
+                        <button class="btn btn-soft" style="flex:1;justify-content:center" onclick="goStep(2)">←
+                            Back</button>
+                        <button class="btn btn-primary" style="flex:2;justify-content:center"
+                            onclick="finishOnboarding()">Complete Setup 🌸</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+     APP SHELL (Screens 3–10)
+     ============================================================ -->
+    <div id="screen-app" class="screen">
+        <div class="app-shell">
+            <!-- TOP BAR -->
+            <header class="top-bar">
+                <div class="top-bar-logo">Sync<span>academic</span></div>
+                <div class="top-bar-right">
+                    <div class="session-badge balanced" id="session-badge-topbar" style="display:none">⚖️ Balanced Mode
+                    </div>
+                    <button class="btn btn-ghost btn-sm" style="padding:8px" onclick="showAppTab('profile')"
+                        title="Profile">
+                        <span id="topbar-avatar" style="font-size:1.4rem">👤</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- APP CONTENT AREA -->
+            <main class="app-content">
+
+                <!-- ---- PROFILE TAB ---- -->
+                <div class="app-tab" id="tab-profile">
+                    <div class="profile-hero">
+                        <div class="profile-avatar" id="profile-avatar-display">👤</div>
+                        <div class="profile-name" id="profile-name-display">Your Name</div>
+                        <div class="profile-tag" id="profile-tag-display">JEE Aspirant · Class 12</div>
+                        <div class="streak-badge">🔥 <span id="profile-streak">3</span> day streak</div>
+                    </div>
+
+                    <div class="profile-grid" id="profile-stats-grid">
+                        <div class="profile-stat">
+                            <div class="stat-val" id="pstat-age">17</div>
+                            <div class="stat-label">Years Old</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="stat-val" id="pstat-days">127</div>
+                            <div class="stat-label">Days to JEE Mains</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="stat-val" id="pstat-hours">6h</div>
+                            <div class="stat-label">Study / Day</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="stat-val" id="pstat-target">IIT Bombay</div>
+                            <div class="stat-label">Target</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-lg">
+                        <button class="btn btn-soft w-full" style="justify-content:center"
+                            onclick="showScreen('screen-onboarding')">✏️ Edit Profile</button>
+                    </div>
+
+                    <div class="divider"></div>
+                    <div class="section-heading">About Syncademic</div>
+                    <div class="card" style="font-size:0.875rem;color:var(--text-secondary);line-height:1.8">
+                        <p>🌿 Built for JEE aspirants who needed a companion, not just a planner.</p>
+                        <p style="margin-top:8px">This app adapts to <em>you</em> — your energy, your mood, your pace.
+                            There is no rush here. Just consistent, calm progress.</p>
+                    </div>
+                </div>
+
+                <!-- ---- DASHBOARD TAB ---- -->
+                <div class="app-tab hidden" id="tab-dashboard">
+                    <div class="greeting-bar">
+                        <div class="greeting-text" id="greeting-text">Good morning, friend ☀️</div>
+                        <div class="days-remaining">📅 <span id="days-to-mains">127</span> days to JEE Mains</div>
+                    </div>
+
+                    <div class="nudge-bar" id="checkin-nudge">🔔 You haven't checked in yet today — let's start there 💙
+                    </div>
+
+                    <div class="dash-grid">
+                        <div class="dash-card" onclick="showAppTab('checkin')">
+                            <div class="dash-card-icon">❤️</div>
+                            <div class="dash-card-title">Check-In</div>
+                            <div class="dash-card-sub">How are you feeling today?</div>
+                        </div>
+                        <div class="dash-card" onclick="showAppTab('planner')">
+                            <div class="dash-card-icon">🗓️</div>
+                            <div class="dash-card-title">Today's Plan</div>
+                            <div class="dash-card-sub" id="plan-summary">9 topics due</div>
+                        </div>
+                        <div class="dash-card" onclick="showAppTab('consistency')">
+                            <div class="dash-card-icon">📊</div>
+                            <div class="dash-card-title">Consistency Meter</div>
+                            <div class="dash-card-sub">Steady momentum 🌱</div>
+                        </div>
+                        <div class="dash-card" onclick="showAppTab('badges')">
+                            <div class="dash-card-icon">🏅</div>
+                            <div class="dash-card-title">Badges</div>
+                            <div class="dash-card-sub" id="badge-nudge-text">1 new unlock waiting</div>
+                        </div>
+                    </div>
+
+                    <div class="streak-strip">
+                        <div class="streak-item">
+                            <div class="streak-val" id="dash-streak">🔥 3</div>
+                            <div class="streak-label">Day Streak</div>
+                        </div>
+                        <div class="streak-item">
+                            <div class="streak-val" id="dash-hours">18h</div>
+                            <div class="streak-label">This Week</div>
+                        </div>
+                        <div class="streak-item">
+                            <div class="streak-val" style="font-size:0.95rem">🕯️ <span id="pomo-count">0</span></div>
+                            <div class="streak-label">Focus Sessions</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ---- CHECK-IN TAB ---- -->
+                <div class="app-tab hidden" id="tab-checkin">
+                    <div class="checkin-wrap">
+                        <div class="checkin-greeting">Before we start —<br>how are you, really? 💙</div>
+                        <div class="checkin-sub">This space is yours. Be honest — Syncademic adapts to match your
+                            energy.</div>
+
+                        <div class="mood-grid">
+                            <div class="mood-chip" data-mood="low" onclick="selectMood(this)">😔 Low</div>
+                            <div class="mood-chip" data-mood="tired" onclick="selectMood(this)">😴 Tired</div>
+                            <div class="mood-chip" data-mood="stressed" onclick="selectMood(this)">😤 Stressed</div>
+                            <div class="mood-chip" data-mood="okay" onclick="selectMood(this)">😐 Okay</div>
+                            <div class="mood-chip" data-mood="focused" onclick="selectMood(this)">🎯 Focused</div>
+                            <div class="mood-chip" data-mood="locked" onclick="selectMood(this)">🔥 Locked In</div>
+                        </div>
+
+                        <div>
+                            <label class="label">Write anything on your mind… <span
+                                    style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+                            <textarea class="textarea-field" id="checkin-text"
+                                placeholder="What's weighing on you? What's exciting you? Just let it out…"
+                                rows="4"></textarea>
+                        </div>
+
+                        <div class="ai-response-box" id="checkin-ai-box">
+                            <div class="ai-avatar">🌿</div>
+                            <div class="ai-text" id="checkin-ai-text">You're doing great just by showing up.</div>
+                        </div>
+
+                        <button class="btn btn-primary w-full mt-md" style="justify-content:center" id="checkin-submit"
+                            onclick="submitCheckin()" disabled>
+                            Start My Session →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ---- PLANNER TAB ---- -->
+                <div class="app-tab hidden" id="tab-planner">
+                    <div class="planner-mode-bar">
+                        <div class="section-heading" style="margin-bottom:0">Today's Plan</div>
+                        <div class="session-badge balanced" id="planner-mode-badge">⚖️ Balanced Mode</div>
+                    </div>
+
+                    <div class="planner-ai-tip">
+                        <span>🌿</span>
+                        <span id="planner-ai-tip-text">You're on a balanced day — tackle your moderate topics first,
+                            then the tricky ones. Small wins early build momentum.</span>
+                    </div>
+
+                    <!-- Week strip -->
+                    <div class="week-strip" id="week-strip"></div>
+
+                    <div id="topics-list"></div>
+                </div>
+
+                <!-- ---- CONSISTENCY TAB ---- -->
+                <div class="app-tab hidden" id="tab-consistency">
+                    <div class="section-heading">Consistency Meter</div>
+
+                    <div class="meter-hero">
+                        <div class="ring-container">
+                            <svg class="ring-svg" viewBox="0 0 200 200">
+                                <defs>
+                                    <linearGradient id="ring-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#8fbfbb" />
+                                        <stop offset="100%" stop-color="#5f8f8b" />
+                                    </linearGradient>
+                                </defs>
+                                <circle class="ring-bg" cx="100" cy="100" r="84" />
+                                <circle class="ring-fill" id="ring-fill" cx="100" cy="100" r="84" stroke-dasharray="527"
+                                    stroke-dashoffset="527" />
+                            </svg>
+                            <div class="ring-label">
+                                <div class="ring-score" id="ring-score">0</div>
+                                <div class="ring-score-label">consistency</div>
+                            </div>
+                        </div>
+                        <div class="meter-status" id="meter-status">Building Steady Momentum</div>
+                        <div class="meter-sub" id="meter-sub">Keep at it — every session counts 🌱</div>
+                    </div>
+
+                    <div class="subject-bars card">
+                        <div class="section-heading" style="font-size:1rem;margin-bottom:14px">Subject Breakdown</div>
+                        <div class="subject-bar-row">
+                            <div class="subject-bar-label"><span>⚡ Physics</span><small id="phys-pct">72%</small></div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="phys-bar"
+                                    style="width:0%;background:linear-gradient(90deg,#b8d0e8,#7ba8d0)"></div>
+                            </div>
+                        </div>
+                        <div class="subject-bar-row" style="margin-top:14px">
+                            <div class="subject-bar-label"><span>🧪 Chemistry</span><small id="chem-pct">58%</small>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="chem-bar"
+                                    style="width:0%;background:linear-gradient(90deg,#b8e0c8,#7cba96)"></div>
+                            </div>
+                        </div>
+                        <div class="subject-bar-row" style="margin-top:14px">
+                            <div class="subject-bar-label"><span>📐 Maths</span><small id="math-pct">81%</small></div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="math-bar"
+                                    style="width:0%;background:linear-gradient(90deg,#f0d8c0,#d4956e)"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="trend-chart">
+                        <div class="section-heading" style="font-size:0.95rem;margin-bottom:12px">📈 Weekly Trend</div>
+                        <canvas id="trend-canvas" height="100"></canvas>
+                    </div>
+
+                    <div class="ai-insight-box">
+                        <span>💬</span>
+                        <span id="ai-insight-text">Your Chemistry consistency dipped this week — but your Physics
+                            momentum is strong. Consider one focused Chem session tomorrow. 🌱</span>
+                    </div>
+                </div>
+
+                <!-- ---- THOUGHTS TAB ---- -->
+                <div class="app-tab hidden" id="tab-thoughts">
+                    <div class="thoughts-wrap">
+                        <div class="section-heading">Thought Dump 🌿</div>
+                        <p style="color:var(--text-muted);font-size:0.87rem;margin-bottom:20px">This is just for you. No
+                            performance here — just a place to be honest.</p>
+
+                        <textarea class="textarea-field w-full" id="thought-text"
+                            placeholder="What's on your mind? This is just for you. 🌿" rows="7"
+                            style="min-height:200px"></textarea>
+
+                        <div class="ai-toggle-row mt-md">
+                            <span>Would you like a gentle response?</span>
+                            <div class="toggle-switch" id="thought-toggle" onclick="toggleThoughtAI(this)">
+                                <div class="toggle-knob"></div>
+                            </div>
+                        </div>
+
+                        <div class="ai-response-box" id="thought-ai-box" style="margin-top:0">
+                            <div class="ai-avatar">🌿</div>
+                            <div class="ai-text" id="thought-ai-text">It makes sense that you feel this way. You're
+                                carrying a lot — and you're still here, still trying. That's enough for today.</div>
+                        </div>
+
+                        <button class="btn btn-primary w-full mt-md" style="justify-content:center"
+                            onclick="saveThought()">Save Entry 🌸</button>
+                    </div>
+                </div>
+
+                <!-- ---- JOURNEY WALL TAB ---- -->
+                <div class="app-tab hidden" id="tab-journey">
+                    <div class="section-heading">Journey Wall 🌱</div>
+                    <p style="color:var(--text-muted);font-size:0.87rem;margin-bottom:24px">A private record of every
+                        step you've taken.</p>
+                    <div class="journey-timeline" id="journey-timeline"></div>
+                    <div class="journey-close" id="journey-close"></div>
+                </div>
+
+                <!-- ---- BADGES TAB ---- -->
+                <div class="app-tab hidden" id="tab-badges">
+                    <div class="section-heading">Your Achievements</div>
+
+                    <div class="xp-bar-section card mb-md">
+                        <div class="xp-level-row">
+                            <div class="xp-level">🌱 Seedling → Grounded</div>
+                            <div class="xp-pts"><span id="xp-current">120</span> / 300 XP</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="xp-bar" style="width:0%"></div>
+                        </div>
+                        <p style="font-size:0.78rem;color:var(--text-muted);margin-top:8px">Complete check-ins and
+                            topics to earn XP 🌿</p>
+                    </div>
+
+                    <div class="badges-grid" id="badges-grid"></div>
+                </div>
+
+                <!-- ---- EXPLORER TAB ---- -->
+                <div class="app-tab hidden" id="tab-explorer">
+                    <div class="section-heading">Multilingual Explorer 📚</div>
+                    <p style="color:var(--text-muted);font-size:0.87rem;margin-bottom:20px">JEE concepts explained like
+                        a warm senior student — with familiar analogies.</p>
+
+                    <div class="lang-toggle">
+                        <button class="lang-btn active" id="lang-en" onclick="setLang('en')">🇬🇧 English</button>
+                        <button class="lang-btn" id="lang-hi" onclick="setLang('hi')">🇮🇳 हिन्दी</button>
+                    </div>
+
+                    <div class="topic-buttons" id="topic-buttons"></div>
+
+                    <div class="explain-card" id="explain-card">
+                        <div class="explain-title" id="explain-title">Newton's Laws</div>
+                        <div class="explain-body" id="explain-body">Select a topic above to get started.</div>
+                        <div class="explain-analogy" id="explain-analogy"></div>
+                    </div>
+                </div>
+
+                <!-- ---- FOCUS TAB (Pomodoro) ---- -->
+                <div class="app-tab hidden" id="tab-focus">
+                    <div class="focus-glow-bg"></div>
+                    <div class="pomo-mode-pills">
+                        <button class="pomo-pill active" id="pill-pomodoro" onclick="pomoSelectMode('pomodoro',this)">🍅
+                            Pomodoro</button>
+                        <button class="pomo-pill" id="pill-short" onclick="pomoSelectMode('short',this)">☕ Short
+                            Break</button>
+                        <button class="pomo-pill" id="pill-long" onclick="pomoSelectMode('long',this)">🌿 Long
+                            Break</button>
+                    </div>
+                    <div class="timer-card" id="timer-card">
+                        <div class="timer-display" id="timer-display">25:00</div>
+                        <div class="pomo-controls">
+                            <button class="pomo-btn pomo-start" id="pomo-start-btn"
+                                onclick="pomoToggle()">Start</button>
+                            <button class="pomo-btn" onclick="pomoReset()">Reset</button>
+                        </div>
+                    </div>
+                    <div class="pomo-complete-msg" id="pomo-complete-msg">That's one focused step. Take a breath. 🌿
+                    </div>
+                </div>
+
+                <!-- ---- SYLLABUS TAB ---- -->
+                <div class="app-tab hidden" id="tab-syllabus">
+                    <div class="section-heading">JEE Syllabus 📋</div>
+                    <p style="color:var(--text-muted);font-size:0.87rem;margin-bottom:16px">Track every topic. Know
+                        where you stand.</p>
+
+                    <div class="syllabus-search-wrap">
+                        <span class="syllabus-search-icon">🔍</span>
+                        <input class="syllabus-search" id="syllabus-search" placeholder="Search any topic…"
+                            oninput="syllabusSearch(this.value)" />
+                    </div>
+
+                    <div class="filter-pills">
+                        <button class="filter-pill active" onclick="syllabusFilter('all',this)">All</button>
+                        <button class="filter-pill" onclick="syllabusFilter('mains',this)">Mains</button>
+                        <button class="filter-pill" onclick="syllabusFilter('advanced',this)">Advanced</button>
+                        <button class="filter-pill" onclick="syllabusFilter('completed',this)">Completed</button>
+                    </div>
+
+                    <div id="syllabus-body"></div>
+                </div>
+
+            </main>
+
+            <!-- BOTTOM NAV -->
+            <nav class="bottom-nav">
+                <button class="nav-item active" id="nav-dashboard" onclick="showAppTab('dashboard')">
+                    <span class="nav-icon">🏠</span>
+                    <span>Home</span>
+                </button>
+                <button class="nav-item" id="nav-planner" onclick="showAppTab('planner')">
+                    <span class="nav-icon">🗓️</span>
+                    <span>Planner</span>
+                </button>
+                <button class="nav-item" id="nav-focus" onclick="showAppTab('focus')">
+                    <span class="nav-icon">🕯️</span>
+                    <span>Focus</span>
+                </button>
+                <button class="nav-item" id="nav-journey" onclick="showAppTab('journey')">
+                    <span class="nav-icon">🌿</span>
+                    <span>Journey</span>
+                </button>
+                <button class="nav-item" id="nav-syllabus" onclick="showAppTab('syllabus')">
+                    <span class="nav-icon">📋</span>
+                    <span>Syllabus</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main JS -->
+    <script src="js/app.js"></script>
+    <script src="js/pomodoro.js"></script>
+    <script src="js/syllabus.js"></script>
+</body>
+
+</html>
